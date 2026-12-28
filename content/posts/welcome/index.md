@@ -16,7 +16,6 @@ license: CC-BY-4.0
 image: 54999409693_936afccfb7_k.jpg
 imageAlt: Astronaut Jessica Meir waters mustard greens growing under pink light on the International Space Station.
 imageCaption: "[Growing Food on the International Space Station](https://www.flickr.com/photos/nasacommons/54999409693/). NASA, [no known copyright restrictions](https://www.flickr.com/commons/usage/)."
-draft: true
 ---
 
 This is the new home for news about the Rogue Scholar science blog archive [@fennerRogueScholarArchive2023b]. Earlier posts were published on the [Front Matter blog](https://front-matter.de/posts/), starting with the launch described by @fennerRogueScholarNow2023a, and blog posts about Rogue Scholar by other blogs are collected in the [Rogue Scholar community](https://rogue-scholar.org/communities/roguescholar/). Subscribe to the blog with the [JSON Feed](/feed.json).
