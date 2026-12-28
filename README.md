@@ -29,10 +29,9 @@ make bibliography
 
 The bibliography, style (APA) and heading for all posts are set in `content/posts/_index.md`. A post can override them.
 
-## Feeds
+## Feed
 
-- [JSON Feed](https://jsonfeed.org/version/1.1) at `/feed.json`, with the full text of all posts (`layouts/home.jsonfeed.json`). The `id` of a post is its DOI.
-- RSS at `/index.xml`.
+The blog has a [JSON Feed](https://jsonfeed.org/version/1.1) at `/feed.json`, with the full text of all posts (`layouts/home.jsonfeed.json`). The `id` of a post is its DOI.
 
 ## Deployment
 

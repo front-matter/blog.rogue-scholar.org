@@ -3,9 +3,12 @@ locale: en-us
 title: Rogue Scholar Blog
 enableRobotsTXT: true
 
-# The home page is the blog, with the feeds at /index.xml and /feed.json.
+# The home page is the blog, with the JSON Feed at /feed.json. Hugo's default
+# RSS feeds are off.
 outputs:
-  home: [html, rss, jsonfeed]
+  home: [html, jsonfeed]
+  section: [html]
+  term: [html]
   taxonomy: [html]
 
 # /posts/<slug>/ and /tag/<slug>/, the same paths as on front-matter.de.
@@ -71,7 +74,7 @@ menu:
         icon: bi-rss
 
 params:
-  description: News and updates from Rogue Scholar, the archive for science blogs.
+  description: News and updates from Rogue Scholar, the scholarly blog archive.
 
   navbar:
     displayTitle: true
@@ -103,7 +106,3 @@ params:
     # Hextra downloads it from a CDN on each build, which fails offline.
     flexsearch:
       js: js/flexsearch/flexsearch.bundle.min.js
-
-  # The posts in the RSS feed; Hextra expects them in blog/.
-  rss:
-    sections: [posts]
