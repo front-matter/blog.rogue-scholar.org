@@ -1,9 +1,8 @@
 ---
 title: Welcome to the Rogue Scholar Blog
-description: Rogue Scholar has its own blog.
+description: This is the new home for news about the Rogue Scholar science blog archive.
 date: 2026-12-28T12:38:33+01:00
 authors:
-  # As in Quarto: url is the author's page, orcid the bare ORCID.
   - name: Martin Fenner
     url: https://front-matter.de/mfenner/
     orcid: 0000-0003-1419-2405
