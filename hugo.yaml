@@ -99,6 +99,10 @@ params:
   search:
     enable: true
     type: flexsearch
+    # A copy of FlexSearch 0.8.143, the version of Hextra v0.13.0. By default,
+    # Hextra downloads it from a CDN on each build, which fails offline.
+    flexsearch:
+      js: js/flexsearch/flexsearch.bundle.min.js
 
   # The posts in the RSS feed; Hextra expects them in blog/.
   rss:
