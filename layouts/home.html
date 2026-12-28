@@ -1,0 +1,6 @@
+{{ define "main" }}
+  {{- /* Hextra's mobile menu; there is no sidebar on larger screens. */}}
+  {{- partial "sidebar.html" (dict "context" . "disableSidebar" true "displayPlaceholder" false) }}
+  {{- /* pagination.pagerSize in hugo.yaml sets the posts per page. */}}
+  {{ partial "post-grid.html" (dict "page" .) }}
+{{ end }}

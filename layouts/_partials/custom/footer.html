@@ -1,0 +1,29 @@
+{{- $heading := "text-base font-semibold tracking-wider text-gray-400 uppercase" -}}
+{{- $link := "text-sm text-gray-500 dark:text-gray-400 hover:text-gray-400 dark:hover:text-gray-200" -}}
+{{- /* The links of the footer of rogue-scholar.org. */ -}}
+<div class="grid w-full grid-cols-2 gap-6 py-8 md:grid-cols-3 lg:gap-8">
+  <div>
+    <h3 class="{{ $heading }}">About</h3>
+    <ul class="mt-1 list-none">
+      <li><a href="https://rogue-scholar.org/overview" class="{{ $link }}">Overview</a></li>
+      <li><a href="https://rogue-scholar.org/faq" class="{{ $link }}">FAQ</a></li>
+      <li><a href="https://members.rogue-scholar.org/" class="{{ $link }}">Membership</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3 class="{{ $heading }}">Community</h3>
+    <ul class="mt-1 list-none">
+      <li><a href="https://members.rogue-scholar.org/board" class="{{ $link }}">Board</a></li>
+      <li><a href="https://listmonk.rogue-scholar.org/subscription/form" class="{{ $link }}">Newsletter</a></li>
+      <li><a href="https://docs.rogue-scholar.org/" class="{{ $link }}">Documentation</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3 class="{{ $heading }}">More</h3>
+    <ul class="mt-1 list-none">
+      <li><a href="{{ "feed.json" | relURL }}" class="{{ $link }}">JSON Feed</a></li>
+      <li><a href="{{ "index.xml" | relURL }}" class="{{ $link }}">RSS Feed</a></li>
+      <li><a href="https://status.rogue-scholar.org/" class="{{ $link }}">Status</a></li>
+    </ul>
+  </div>
+</div>

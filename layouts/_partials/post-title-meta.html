@@ -1,0 +1,88 @@
+{{- /* The metadata of a post, as in Quarto's default title block (v1.11,
+  templates/title-metadata.html and title-block.scss), under small uppercase
+  headings in two columns: authors next to their affiliations, if any author
+  has one, then the published and modified dates, and the DOI.
+
+  Authors are maps with Quarto's keys: name, url (the name links to it),
+  orcid (the bare ORCID, shown as ORCID icon), and affiliations (maps with
+  name, and url or ror), or plain names. */ -}}
+{{- $heading := "mt-4 text-[0.8em] font-normal uppercase opacity-80" }}
+{{- $contents := "mt-0.5 text-[0.9em]" }}
+{{- $link := "text-blue-600 dark:text-blue-500 hover:text-blue-500 dark:hover:text-blue-400" }}
+
+{{- $authors := slice }}
+{{- $byAffiliation := false }}
+{{- range .Params.authors }}
+  {{- $author := dict "name" . "url" "" "orcid" "" "affiliations" slice }}
+  {{- if reflect.IsMap . }}
+    {{- $author = dict "name" .name "url" (.url | default "") "orcid" (.orcid | default "") "affiliations" (.affiliations | default slice) }}
+  {{- end }}
+  {{- if $author.affiliations }}{{ $byAffiliation = true }}{{ end }}
+  {{- $authors = $authors | append $author }}
+{{- end }}
+
+{{- define "_partials/inline/post-author.html" }}
+  <p class="mb-[0.1em]">
+    {{- with .author.url }}
+      <a href="{{ . }}" class="{{ $.link }}">{{ $.author.name }}</a>
+    {{- else }}
+      {{- .author.name }}
+    {{- end }}
+    {{- with .author.orcid }}
+      <a href="https://orcid.org/{{ . }}" class="text-[#a6ce39]" aria-label="ORCID profile for {{ $.author.name }}">
+        {{- partial "utils/icon.html" (dict "name" "orcid" "attributes" `class="inline-block h-[0.8em] w-[0.8em] align-[-0.05em]"`) -}}
+      </a>
+    {{- end }}
+  </p>
+{{- end }}
+
+<div class="text-gray-900 dark:text-gray-100">
+  {{- if $byAffiliation }}
+    {{- $affiliations := 0 }}
+    {{- range $authors }}{{ $affiliations = add $affiliations (len .affiliations) }}{{ end }}
+    <div class="grid grid-cols-2 gap-x-[1em]">
+      <div class="{{ $heading }}">{{ cond (gt (len $authors) 1) "Authors" "Author" }}</div>
+      <div class="{{ $heading }}">{{ cond (gt $affiliations 1) "Affiliations" "Affiliation" }}</div>
+      {{- range $authors }}
+        <div class="{{ $contents }}">{{ partial "inline/post-author.html" (dict "author" . "link" $link) }}</div>
+        <div class="{{ $contents }}">
+          {{- range .affiliations }}
+            {{- $url := .url | default .ror }}
+            <p class="mb-[0.1em]">{{ with $url }}<a href="{{ . }}" class="{{ $link }}">{{ end }}{{ .name }}{{ if $url }}</a>{{ end }}</p>
+          {{- end }}
+        </div>
+      {{- end }}
+    </div>
+  {{- end }}
+  <div class="grid grid-cols-2 gap-x-[1em]">
+    {{- if and $authors (not $byAffiliation) }}
+      <div>
+        <div class="{{ $heading }}">{{ cond (gt (len $authors) 1) "Authors" "Author" }}</div>
+        <div class="{{ $contents }}">
+          {{- range $authors }}{{ partial "inline/post-author.html" (dict "author" . "link" $link) }}{{ end }}
+        </div>
+      </div>
+    {{- end }}
+    <div>
+      <div class="{{ $heading }}">Published</div>
+      <div class="{{ $contents }}"><p class="mb-[0.1em]"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "utils/format-date.html" .Date }}</time></p></div>
+    </div>
+    {{- /* Imported posts have a lastmod seconds after the date: show other days only. */}}
+    {{- if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}
+      <div>
+        <div class="{{ $heading }}">Modified</div>
+        <div class="{{ $contents }}"><p class="mb-[0.1em]"><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ partial "utils/format-date.html" .Lastmod }}</time></p></div>
+      </div>
+    {{- end }}
+    {{- with .Params.doi }}
+      <div>
+        <div class="{{ $heading }}">DOI</div>
+        <div class="{{ $contents }}">
+        <p class="mb-[0.1em]">
+          <a href="https://doi.org/{{ . }}" class="{{ $link }} [overflow-wrap:anywhere]">https://doi.org/{{ . }}</a>
+        </p>
+      </div>
+      </div>
+    {{- end }}
+  </div>
+</div>

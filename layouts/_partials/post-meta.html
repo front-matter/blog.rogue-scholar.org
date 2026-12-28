@@ -1,0 +1,17 @@
+{{- /* Authors (names, or maps with Quarto's name, url and orcid) and date of a post. */ -}}
+{{- $authors := slice -}}
+{{- range .Params.authors -}}
+  {{- if reflect.IsMap . -}}
+    {{- /* Quarto's keys: the author's url, or else their ORCID. */ -}}
+    {{- $url := .url | default (cond (isset . "orcid") (printf "https://orcid.org/%s" .orcid) "") -}}
+    {{- if $url -}}
+      {{- $authors = $authors | append (printf `<a href="%s" class="hover:text-blue-600 dark:hover:text-blue-500">%s</a>` ($url | htmlEscape) (.name | htmlEscape)) -}}
+    {{- else -}}
+      {{- $authors = $authors | append (.name | htmlEscape) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $authors = $authors | append (. | htmlEscape) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $authors }}{{ delimit . ", " | safeHTML }} · {{ end -}}
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "utils/format-date.html" .Date }}</time> · {{ .ReadingTime }} min read
