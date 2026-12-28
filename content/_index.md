@@ -1,4 +1,4 @@
 ---
 title: Rogue Scholar Blog
-description: News and updates from Rogue Scholar, the scholarly blog archive.
+description: News and updates from the Rogue Scholar science blog archive.
 ---
