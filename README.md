@@ -19,7 +19,7 @@ Use these instead of running `hugo` directly: stock Hugo doesn't render citation
 make post NAME=my-post
 ```
 
-creates the draft `content/posts/my-post/index.md` with a new DOI, published at `/posts/my-post/` once `draft` is `false`. The DOI is only generated, not registered; `DOI_PREFIX` in the `Makefile` sets its prefix. Images go in the same directory, and `image` in the front matter names the cover.
+creates the draft `content/posts/my-post/index.md` with a new DOI, published at `/posts/my-post/` once `draft` is `false`. The DOI is only generated, not registered; `DOI_PREFIX` in the `Makefile` sets its prefix. Images go in the same directory, and `image` in the front matter names the cover. `imageAlt` describes it, and `imageCaption` (Markdown) is shown below it, with its title, source and license.
 
 Cite with [Pandoc's syntax](https://pandoc.org/MANUAL.html#citations), such as `[@fennerRogueScholarArchive2023b]`. The keys are those of the Zotero library in `assets/bibliography/zotero.json`. To export it again from the running Zotero app:
 

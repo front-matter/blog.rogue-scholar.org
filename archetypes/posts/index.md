@@ -15,5 +15,7 @@ tags: []
 {{ end -}}
 license: CC-BY-4.0
 # image: cover.png # in this directory
+# imageAlt: What the image shows.
+# imageCaption: "[Title](https://example.org/source). Creator, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
 draft: true
 ---
