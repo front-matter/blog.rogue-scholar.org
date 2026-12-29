@@ -31,7 +31,7 @@ The bibliography, style (APA) and heading for all posts are set in `content/post
 
 ## Comments
 
-Replies on Mastodon are shown as comments below a post. Publish the post, share it from [@rogue_scholar@wisskomm.social](https://wisskomm.social/@rogue_scholar), then add the number at the end of the Mastodon post's address to the front matter:
+Replies on Mastodon are shown as comments below a post. The workflow below does this for new posts. By hand: publish the post, share it from [@rogue_scholar@wisskomm.social](https://wisskomm.social/@rogue_scholar), then add the number at the end of the Mastodon post's address to the front matter:
 
 ```yaml
 comments:
@@ -39,6 +39,20 @@ comments:
 ```
 
 `host` and `username` can be added for a post shared from another account; the defaults are in `hugo.yaml`. The visitor's browser loads the replies from the Mastodon server when they press the button (`assets/js/comments.js`), at most 60 of them. They are moderated on Mastodon, and are not part of the feed.
+
+## Sharing on Mastodon
+
+`.github/workflows/mastodon.yaml` shares new posts from [@rogue_scholar@wisskomm.social](https://wisskomm.social/@rogue_scholar) every hour, with `scripts/share_on_mastodon.py`. It takes posts of the last 14 days that are online and whose DOI is registered, one per run, and posts the title, summary and DOI. It then adds `comments.id` to the post on `main`, which turns on comments, and publishes the site again. Run `git pull` before the next push.
+
+A post shared by hand is only linked, not shared again. In the front matter, `mastodon: false` skips a post, and `mastodon: "Some text"` replaces the title and summary.
+
+One-time setup:
+
+1. In the Mastodon account, create an application under Preferences → Development with only the scopes `profile` and `write:statuses`.
+2. Save its access token as the repository secret `MASTODON_TOKEN` (Settings → Secrets and variables → Actions).
+3. Until the repository variable `MASTODON_SHARE` is `true`, the workflow only logs what it would share. `make mastodon` does the same locally.
+
+`make test` runs the tests of the script.
 
 ## Feed
 
