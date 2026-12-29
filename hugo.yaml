@@ -76,6 +76,12 @@ menu:
 params:
   description: News and updates from Rogue Scholar, the scholarly blog archive.
 
+  # The Mastodon account that shares new posts. Replies are shown as comments on
+  # posts with a comments.id, see README.md.
+  comments:
+    host: wisskomm.social
+    username: rogue_scholar
+
   navbar:
     displayTitle: true
     displayLogo: true

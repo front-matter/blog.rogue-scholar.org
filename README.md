@@ -29,6 +29,17 @@ make bibliography
 
 The bibliography, style (APA) and heading for all posts are set in `content/posts/_index.md`. A post can override them.
 
+## Comments
+
+Replies on Mastodon are shown as comments below a post. Publish the post, share it from [@rogue_scholar@wisskomm.social](https://wisskomm.social/@rogue_scholar), then add the number at the end of the Mastodon post's address to the front matter:
+
+```yaml
+comments:
+  id: "115009169485329450"
+```
+
+`host` and `username` can be added for a post shared from another account; the defaults are in `hugo.yaml`. The visitor's browser loads the replies from the Mastodon server when they press the button (`assets/js/comments.js`), at most 60 of them. They are moderated on Mastodon, and are not part of the feed.
+
 ## Feed
 
 The blog has a [JSON Feed](https://jsonfeed.org/version/1.1) at `/feed.json`, with the full text of all posts (`layouts/home.jsonfeed.json`). The `id` of a post is its DOI.
