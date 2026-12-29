@@ -1,7 +1,7 @@
 // Shows the public replies to a Mastodon post as comments, see
 // layouts/_partials/comments.html.
 (() => {
-  const section = document.getElementById("comments");
+  const section = document.getElementById("mastodon-comments");
   if (!section) return;
   const { host, id } = section.dataset;
   const button = section.querySelector("button");
